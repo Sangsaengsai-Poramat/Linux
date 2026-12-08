@@ -1,0 +1,14 @@
+services:
+  car-dashboard:
+    build: ./car-ui
+    container_name: radxa-car-ui
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+  os-switcher:
+    image: alpine:latest
+    container_name: radxa-os-switcher
+    restart: unless-stopped
+    volumes:
+      - ./android-control:/scripts
+    command: ["sh", "-c", "tail -f /dev/null"]

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Radxa Car Head Unit</title>
+<style>
+  body { margin: 0; background: #0f172a; color: #f8fafc; font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  .header { padding: 15px 25px; background: #1e293b; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #38bdf8; }
+  .main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 25px; flex: 1; }
+  .card { background: #1e293b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+  .btn { padding: 18px; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .btn-android { background: #10b981; color: white; }
+  .btn-android:hover { background: #059669; }
+  .btn-linux { background: #3b82f6; color: white; }
+  .btn-linux:hover { background: #2563eb; }
+  .status { color: #38bdf8; font-weight: bold; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h2>🚘 RADXA HEAD UNIT (2K SPLIT-SCREEN UI)</h2>
+    <div id="clock" class="status">12:00</div>
+  </div>
+  <div class="main">
+    <div class="card">
+      <div>
+        <h3>🎛️ Linux Car System & DSP</h3>
+        <p>สถานะระบบ: <span class="status">Active (Linux Host)</span></p>
+        <p>การเชื่อมต่อเสียง: Bluetooth / DSP Ready</p>
+      </div>
+      <button class="btn btn-linux" onclick="alert('กำลังทำงานในโหมด Linux Dashboard')">โหมดหน้าปัด Linux</button>
+    </div>
+    <div class="card">
+      <div>
+        <h3>📱 Android Apps (Waydroid)</h3>
+        <p>Google Maps / Spotify / YouTube</p>
+        <p>สถานะ: <span class="status">Standby (พร้อมสลับทันที)</span></p>
+      </div>
+      <button class="btn btn-android" onclick="alert('ส่งคำสั่งสลับไปหน้าจอ Android (Waydroid) เต็มจอ!')">สลับไป Android ทันที</button>
+    </div>
+  </div>
+  <script>setInterval(() => document.getElementById('clock').innerText = new Date().toLocaleTimeString(), 1000);</script>
+</body>
+</html>
